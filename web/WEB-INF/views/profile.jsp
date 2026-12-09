@@ -1,45 +1,37 @@
 <%@ page contentType="text/html;charset=UTF-8" session="false" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ahmad Zuhairy bin Ahmad Affenday | Personal Profile</title>
+    <title>Profile Details | Profile Management</title>
     <link rel="icon" href="${pageContext.request.contextPath}/assets/favicon.ico">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/profile.css">
 </head>
 <body>
 <header class="site-header">
-    <div class="page-width header-content">
-        <span>Personal Profile</span>
-        <form method="post" action="${pageContext.request.contextPath}/logout">
-            <input type="hidden" name="token" value="${requestScope.logoutToken}">
-            <button class="sign-out" type="submit">Sign out</button>
-        </form>
-    </div>
+    <div class="page-width header-content"><%@ include file="navigation.jspf" %></div>
 </header>
 <main class="page-width profile">
-    <section class="about" aria-labelledby="profile-name">
-        <img class="portrait" src="${pageContext.request.contextPath}/assets/profile.jpg"
-             width="960" height="1280" alt="Ahmad Zuhairy in front of green hills">
-        <div>
-            <h1 id="profile-name">Ahmad Zuhairy bin Ahmad Affenday</h1>
-            <dl>
-                <dt>Age</dt><dd>22</dd>
-                <dt>Hobbies</dt><dd>Gaming and building small software projects</dd>
-                <dt>Interest</dt><dd>Bowling</dd>
-            </dl>
-        </div>
-    </section>
-    <section class="video-section" aria-labelledby="video-heading">
-        <h2 id="video-heading">Interest Video</h2>
-        <p>A short clip of me bowling.</p>
-        <video controls preload="metadata" aria-label="Ahmad Zuhairy bowling"
-               poster="${pageContext.request.contextPath}/assets/bowling-poster.jpg">
-            <source src="${pageContext.request.contextPath}/assets/bowling.mp4" type="video/mp4">
-            Your browser does not support embedded video.
-        </video>
-    </section>
+    <h1><c:out value="${requestScope.profile.fullName}"/></h1>
+    <dl class="profile-details">
+        <dt>Student ID</dt><dd><c:out value="${requestScope.profile.studentId}"/></dd>
+        <dt>Age</dt><dd><c:out value="${requestScope.profile.age}"/></dd>
+        <dt>Programme</dt><dd><c:out value="${requestScope.profile.programme}"/></dd>
+        <dt>Hobby</dt><dd><c:out value="${requestScope.profile.hobby}"/></dd>
+        <dt>Interest</dt><dd><c:out value="${requestScope.profile.interest}"/></dd>
+    </dl>
+    <c:url var="editUrl" value="/profiles/edit">
+        <c:param name="id" value="${requestScope.profile.studentId}"/>
+    </c:url>
+    <c:url var="deleteUrl" value="/profiles/delete">
+        <c:param name="id" value="${requestScope.profile.studentId}"/>
+    </c:url>
+    <div class="profile-actions">
+        <a href="${editUrl}">Edit profile</a>
+        <a class="delete-link" href="${deleteUrl}">Delete profile</a>
+    </div>
 </main>
 </body>
 </html>

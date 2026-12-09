@@ -1,0 +1,9 @@
+<nav class="navigation" aria-label="Profile management">
+    <a href="${pageContext.request.contextPath}/profiles/new">New profile</a>
+    <a href="${pageContext.request.contextPath}/profiles">View profiles</a>
+    <a href="${pageContext.request.contextPath}/about">About me</a>
+</nav>
+<form method="post" action="${pageContext.request.contextPath}/logout">
+    <input type="hidden" name="token" value="${requestScope.actionToken}">
+    <button class="sign-out" type="submit">Sign out</button>
+</form>

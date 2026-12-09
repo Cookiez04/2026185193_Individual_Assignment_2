@@ -1,16 +1,38 @@
-<project name="CSC584PersonalProfile" default="build">
+<project name="CSC584ProfileManagement" default="build">
     <property name="glassfish.home" location="C:/Program Files/glassfish-4.1.1/glassfish"/>
     <property name="servlet.api" location="${glassfish.home}/modules/javax.servlet-api.jar"/>
+    <property name="derby.jar" location="${glassfish.home}/../javadb/lib/derby.jar"/>
+    <property name="derby.client.jar" location="${glassfish.home}/../javadb/lib/derbyclient.jar"/>
+    <property name="glassfish.admin.port" value="18948"/>
+    <property name="app.name" value="CSC584ProfileManagement"/>
     <target name="build">
         <available file="${servlet.api}" property="servlet.api.present"/>
         <fail unless="servlet.api.present" message="Set -Dglassfish.home to the GlassFish directory containing modules/javax.servlet-api.jar."/>
+        <available file="${derby.jar}" property="derby.present"/>
+        <fail unless="derby.present" message="Set -Dderby.jar to the Java DB derby.jar from GlassFish 4.1.1."/>
+        <available file="${derby.client.jar}" property="derby.client.present"/>
+        <fail unless="derby.client.present" message="Set -Dderby.client.jar to the Java DB derbyclient.jar from GlassFish 4.1.1."/>
         <mkdir dir="build/classes"/>
         <mkdir dir="dist"/>
         <javac srcdir="src/java" destdir="build/classes" source="1.8" target="1.8"
-               encoding="UTF-8" includeantruntime="false" classpath="${servlet.api}"/>
-        <war destfile="dist/CSC584PersonalProfile.war" basedir="web" needxmlfile="false">
+               encoding="UTF-8" includeantruntime="false">
+            <classpath>
+                <pathelement location="${servlet.api}"/>
+                <pathelement location="${derby.jar}"/>
+                <pathelement location="${derby.client.jar}"/>
+            </classpath>
+        </javac>
+        <war destfile="dist/${app.name}.war" basedir="web" needxmlfile="false">
             <classes dir="build/classes"/>
+            <lib file="${derby.jar}"/>
+            <lib file="${derby.client.jar}"/>
         </war>
+    </target>
+    <target name="run" depends="build">
+        <java jar="${glassfish.home}/lib/client/appserver-cli.jar" fork="true" failonerror="true">
+            <arg line="--host 127.0.0.1 --port ${glassfish.admin.port} deploy --force=true --contextroot ${app.name}"/>
+            <arg file="dist/${app.name}.war"/>
+        </java>
     </target>
     <target name="clean">
         <delete dir="build"/>

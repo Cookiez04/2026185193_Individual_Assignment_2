@@ -3,7 +3,7 @@
     <type>org.netbeans.modules.ant.freeform</type>
     <configuration>
         <general-data xmlns="http://www.netbeans.org/ns/freeform-project/1">
-            <name>CSC584 Personal Profile</name>
+            <name>CSC584 Profile Management</name>
             <folders>
                 <source-folder>
                     <label>Java Sources</label>
@@ -27,7 +27,7 @@
                     <target>build</target>
                 </action>
                 <action name="run">
-                    <target>build</target>
+                    <target>run</target>
                 </action>
             </ide-actions>
             <view>
@@ -58,7 +58,7 @@
         <java-data xmlns="http://www.netbeans.org/ns/freeform-project-java/4">
             <compilation-unit>
                 <package-root>src/java</package-root>
-                <classpath mode="compile">C:/Program Files/glassfish-4.1.1/glassfish/modules/javax.servlet-api.jar</classpath>
+                <classpath mode="compile">C:/Program Files/glassfish-4.1.1/glassfish/modules/javax.servlet-api.jar;C:/Program Files/glassfish-4.1.1/javadb/lib/derby.jar;C:/Program Files/glassfish-4.1.1/javadb/lib/derbyclient.jar</classpath>
                 <built-to>build/classes</built-to>
                 <source-level>1.8</source-level>
             </compilation-unit>

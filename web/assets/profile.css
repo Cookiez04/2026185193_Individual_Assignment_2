@@ -153,6 +153,96 @@ video {
     border-radius: 0.65rem;
 }
 
+.navigation, .profile-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem 1rem;
+}
+
+a { color: #233d54; }
+
+.sign-out { white-space: nowrap; }
+
+.profile-form, .search-form, .profile-details {
+    margin-block: 1.25rem;
+    padding: clamp(1rem, 4vw, 1.75rem);
+    background: #fffdf8;
+    border: 1px solid #d7d1c6;
+    border-radius: 0.65rem;
+}
+
+.form-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.profile-form label, .search-form label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+.profile-form input, .search-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.6rem 0.75rem;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #938e86;
+    border-radius: 0.4rem;
+}
+
+.filters { margin-top: 1rem; }
+
+.delete-link { color: #952e25; }
+
+.delete-button {
+    background: #952e25;
+    border-color: #952e25;
+}
+
+.delete-button:hover { background: #7b261f; }
+
+.profile-details dd { overflow-wrap: anywhere; }
+
+.profile-table {
+    overflow-x: auto;
+    background: #fffdf8;
+    border: 1px solid #d7d1c6;
+    border-radius: 0.65rem;
+}
+
+.profile-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.profile-table th, .profile-table td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid #d7d1c6;
+    vertical-align: top;
+}
+
+.profile-table thead { background: #e8eef2; }
+
+.profile-table thead th, .profile-table .student-id, .profile-table .age {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+.profile-table .student-id, .profile-table .age { width: 1%; }
+
+.profile-table td.student-id { font-variant-numeric: tabular-nums; }
+
+.profile-table th[scope="row"] { min-width: 10rem; }
+
+.profile-table tbody tr:last-child > * { border-bottom: 0; }
+
 @media (max-width: 37rem) {
     .about {
         grid-template-columns: 1fr;
@@ -160,4 +250,6 @@ video {
     }
 
     .portrait { width: 8rem; }
+
+    .form-fields { grid-template-columns: minmax(0, 1fr); }
 }
